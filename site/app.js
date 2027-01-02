@@ -1,6 +1,6 @@
 /* Homeward — a single, unbroken fall from orbit to the ground beneath your feet. */
 
-const maplibregl = window.maplibregl;
+import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
 const $ = (id) => document.getElementById(id);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IMPERIAL = /^en-(US|LR|MM)\b/i.test(navigator.language || '');
@@ -236,7 +236,7 @@ function subsolarPoint(date) {
 function altitudeMeters() {
   const lat = map.getCenter().lat;
   const mpp = EARTH_C * Math.cos(lat * Math.PI / 180) / (512 * 2 ** map.getZoom());
-  let fov = map.transform?.fov ?? 36.87;
+  let fov = map.getVerticalFieldOfView?.() ?? 36.87;
   if (!(fov > 3)) fov = 36.87;                      // guard against API differences (radians/undefined)
   fov *= Math.PI / 180;
   return mpp * (map.getCanvas().clientHeight / 2) / Math.tan(fov / 2);

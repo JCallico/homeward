@@ -69,7 +69,7 @@ The workflow needs the repository secrets `SSH_HOST`, `SSH_USER`, `SSH_PORT` and
 
 Esri World Imagery and Reference tiles · OpenStreetMap Nominatim · BigDataCloud
 reverse geocoding · Open-Meteo forecast and elevation · ipwho.is / GeoJS ·
-MapLibre GL JS 5.6 (unpkg).
+MapLibre GL JS 6.23 (unpkg, ES module).
 
 ## License
 
